@@ -1,6 +1,6 @@
 # @quantorial/ts-api-schema-analyzer
 
-Analyze JSON-Schema-shaped definitions—including **OpenAPI** (`components.schemas`), **AsyncAPI**, **TypeBox** (`Type.*`), and **Elysia** (`t.*`)—to find duplicated, overlapping, and reusable schemas. Written in TypeScript, primarily oriented on Bun, zero production dependencies
+Analyze JSON-Schema-shaped definitions—including **OpenAPI** (`components.schemas`), **AsyncAPI**, **TypeBox** (`Type.*`), and **Elysia** (`t.*`)—to find duplicated, overlapping, and reusable schemas. Written in TypeScript, primarily oriented on Bun, zero production dependencies.
 
 It compares every top-level schema pair, walks nested inline definitions, scores structural similarity on a `0..1` scale, and emits ranked refactoring suggestions with ready-to-use TypeBox-flavored code hints.
 
