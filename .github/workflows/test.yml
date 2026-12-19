@@ -1,0 +1,14 @@
+on: push
+name: Test
+jobs:
+  my-job:
+    name: my-job
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install
+      - name: enable imports with a normal name
+        run: bun run enable-import
+      - run: bun run test

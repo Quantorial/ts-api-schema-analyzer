@@ -1,0 +1,29 @@
+name: Test and publish
+on:
+  release:
+    types: [created]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+      - name: install deps
+        run: bun install
+      - name: enable imports with a normal name
+        run: bun run enable-import
+      - name: test
+        run: bun run test
+
+      - name: setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 25
+      - name: Publish to npm
+        run: npm publish
